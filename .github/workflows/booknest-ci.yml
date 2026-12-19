@@ -2,16 +2,18 @@ name: BookNest CI
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
   pull_request:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
-  verify-files:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check out repository code
+      - name: Checkout repository code
         uses: actions/checkout@v4
 
       - name: List project files
@@ -19,14 +21,10 @@ jobs:
 
       - name: Verify required files exist
         run: |
-          if [ ! -f "README.md" ]; then
-            echo "Error: README.md is missing!"
-            exit 1
-          fi
-          if [ ! -f "books.xlsx" ]; then
-            echo "Error: books.xlsx is missing!"
+          if [ ! -f "README.md" ] || [ ! -f "books.csv" ]; then
+            echo "Error: Required files (README.md or prices.csv) are missing!"
             exit 1
           fi
 
-      - name: Print build success message
-        run: echo "BookNest build passed
+      - name: Print success message
+        run: echo "FarmConnect build passed"
